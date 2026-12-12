@@ -189,7 +189,7 @@ body.exam{background:#F4F7F6;overflow-x:hidden}
 @media(max-width:900px){
  .levels,.steps,.cols,.preview{grid-template-columns:1fr}
  .exam-grid{grid-template-columns:1fr}
- .side{position:static;order:-1}
+ .side{position:static}
  .pgrid{grid-template-columns:repeat(10,1fr)}
  .nav{display:none}
  .result-hero{grid-template-columns:1fr;text-align:center;justify-items:center}
