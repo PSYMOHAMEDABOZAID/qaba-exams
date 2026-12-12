@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج امتحان — نماذج كابا</title>
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B5C'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+</head>
+<body class="exam" dir="rtl">
+<header class="exam-bar"><div class="wrap in">
+  <a class="brand" href="index.html" style="text-decoration:none"><span class="mark">م</span></a>
+  <div class="title" id="bar-title">—<span id="bar-sub">—</span></div>
+  <div class="timer" id="timer"><span>⏱</span><span id="timer-txt">30:00</span></div>
+  <button class="flagbtn" id="exit-btn" type="button">خروج</button>
+</div></header>
+
+<main id="exam-view" class="wrap exam-grid">
+  <section class="qcard" id="qcard">
+    <div class="progress"><i id="prog" style="width:0%"></i></div>
+    <div class="progress-lbl" id="prog-lbl">٠ / ٣٠</div>
+    <div class="qtop"><span class="qnum" id="qnum">سؤال ١</span><span class="qdom" id="qdom"></span></div>
+    <h2 class="qstem" id="qstem"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="qnav">
+      <button class="btn btn-ghost btn-sm" id="prev" type="button">السابق</button>
+      <button class="flagbtn" id="flag" type="button">علّم للمراجعة</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary btn-sm" id="next" type="button">التالي</button>
+      <button class="btn btn-primary btn-sm" id="submit" type="button" style="display:none">تسليم</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="palette">
+      <h4>الأسئلة</h4>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="legend"><span><i style="background:#E7F2EF;border:1px solid #BCDDD5"></i>متجاوب</span><span><i style="background:#FFF1CC;border:1px solid #E8CE8B"></i>مراجعة</span><span><i style="background:#fff;border:1px solid #E3EAE9"></i>فاضي</span></div>
+    </div>
+    <div class="palette" style="font-size:13px;color:var(--muted);line-height:1.6">
+      <b style="color:var(--ink)">ملاحظة</b><br>
+      <span id="save-note">إجاباتك بتتحفظ تلقائيًا في متصفحك.</span>
+    </div>
+  </aside>
+</main>
+
+<main id="result-view" class="wrap" style="display:none;padding:26px 0 60px">
+  <div class="result-hero">
+    <div class="big-ring" id="ring"><div class="in"><b id="score-pct">0%</b><span id="score-frac">0 / 30</span></div></div>
+    <div>
+      <span class="verdict" id="verdict">—</span>
+      <h2 id="res-title">—</h2>
+      <p id="res-line">—</p>
+      <div class="rstats">
+        <div><b id="st-time">—</b><span>الوقت</span></div>
+        <div><b id="st-correct">—</b><span>صحيحة</span></div>
+        <div><b id="st-wrong">—</b><span>غلط</span></div>
+        <div><b id="st-blank">—</b><span>فاضي</span></div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" id="again" href="#">أعد النموذج</a>
+        <a class="btn btn-ghost btn-sm" id="back-level" href="#">رجوع للمستوى</a>
+      </div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h3>أداؤك في كل مجال</h3><div class="dom" id="dom-list"></div></div>
+    <div class="panel"><h3>خطة المذاكرة</h3><ul class="recs" id="rec-list"></ul></div>
+  </div>
+  <div class="panel" style="margin-top:22px"><h3>مراجعة الإجابات</h3><div class="review" id="review"></div></div>
+</main>
+
+<script src="i18n.js"></script>
+<script src="exam.js"></script>
+</body></html>
