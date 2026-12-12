@@ -8,15 +8,15 @@
   document.body.setAttribute('dir',lang==='ar'?'rtl':'ltr');
   var T={
     ar:{q:'سؤال',of:'من',next:'التالي',prev:'السابق',submit:'تسليم',flag:'علّم للمراجعة',flagged:'معلّم للمراجعة',exit:'خروج',
-      answered:'متجاوب',empty:'فاضي',review:'مراجعة',saved:'إجاباتك بتتحفظ تلقائيًا في متصفحك.',
-      confirmSubmit:'فيه أسئلة لسه فاضية ({n}). تسلّم برضه؟',timeUp:'الوقت خلص، تم التسليم تلقائيًا.',
-      pass:'ناجح',fail:'محتاج إعادة',passLine:'عدّيت نسبة النجاح {p}٪ — نفس نسبة كابا.',failLine:'نسبتك أقل من {p}٪. دي أقرب المجالات ليك، راجعها الأول.',
-      time:'الوقت',correct:'صحيحة',wrong:'غلط',blank:'فاضي',again:'أعد النموذج',back:'رجوع للمستوى',
+      answered:'تمت الإجابة',empty:'دون إجابة',review:'مراجعة',saved:'تُحفظ إجاباتك تلقائيًا في متصفحك.',
+      confirmSubmit:'هناك {n} سؤالًا دون إجابة. هل تريد التسليم على أي حال؟',timeUp:'انتهى الوقت، وتم التسليم تلقائيًا.',
+      pass:'ناجح',fail:'يحتاج إلى إعادة',passLine:'تجاوزت نسبة النجاح {p}٪ — وهي نفس نسبة كابا.',failLine:'نسبتك أقل من {p}٪. هذه أقرب المجالات إليك، فابدأ بمراجعتها.',
+      time:'الوقت',correct:'صحيحة',wrong:'خطأ',blank:'دون إجابة',again:'أعد النموذج',back:'رجوع إلى المستوى',
       domTitle:'أداؤك في كل مجال',recTitle:'خطة المذاكرة',revTitle:'مراجعة الإجابات',
-      recIntro:'رتبنا المجالات اللي نسبتك فيها أقل من {p}٪ بالأولوية، وراجع المواضيع دي:',
-      allGood:'أداؤك فوق نسبة النجاح في كل المجالات. كمّل النموذج اللي بعده عشان تثبّت.',
-      yourAnswer:'إجابتك',rightAnswer:'الصحيحة',noAnswer:'مفيش إجابة',why:'ليه',
-      level:'المستوى',model:'النموذج',notFound:'مش لاقيين النموذج ده.'},
+      recIntro:'رُتبت المجالات التي نسبتك فيها أقل من {p}٪ حسب الأولوية، وراجع هذه الموضوعات:',
+      allGood:'أداؤك فوق نسبة النجاح في كل المجالات. تابع النموذج التالي لتثبيت ما تعلمته.',
+      yourAnswer:'إجابتك',rightAnswer:'الإجابة الصحيحة',noAnswer:'لا توجد إجابة',why:'التوضيح',
+      level:'المستوى',model:'النموذج',notFound:'لم يُعثر على هذا النموذج.'},
     en:{q:'Question',of:'of',next:'Next',prev:'Back',submit:'Submit',flag:'Flag for review',flagged:'Flagged',exit:'Exit',
       answered:'Answered',empty:'Empty',review:'Review',saved:'Your answers save automatically in this browser.',
       confirmSubmit:'You still have {n} unanswered. Submit anyway?',timeUp:'Time is up. Your exam was submitted.',
@@ -36,12 +36,11 @@
   var BEST='qaba_best_'+level+'_'+form+'_'+lang;
 
   var s=document.createElement('script');
-  s.src=level+'.js?v=20261212b';
+  s.src=level+'-'+form+'.js?v=20261213';
   s.onload=function(){
     state.data=window.QABA_DATA;
-    if(!state.data||!state.data.forms){document.getElementById('bar-title').textContent=T.notFound;return;}
-    var f=state.data.forms.filter(function(x){return x.n===form;})[0]||state.data.forms[0];
-    state.items=f.items; state.form=f.n;
+    if(!state.data||!state.data.items){document.getElementById('bar-title').textContent=T.notFound;return;}
+    state.items=state.data.items; state.form=state.data.form||form;
     init();
   };
   s.onerror=function(){document.getElementById('bar-title').textContent=T.notFound;};
