@@ -200,6 +200,11 @@ body.exam{background:#F4F7F6;overflow-x:hidden}
  section{padding:30px 0}
 }
 @media(max-width:520px){
+ .exam-bar .in{gap:8px;flex-wrap:nowrap}
+ .exam-bar .title{font-size:13px;line-height:1.2;min-width:0}
+ .exam-bar .title span{display:none}
+ .timer{padding:6px 10px;font-size:14px}
+ .flagbtn{padding:8px 10px;font-size:13px}
  .head-in{min-height:58px;gap:10px}
  .brand small{display:none}
  .qcard{padding:18px}
