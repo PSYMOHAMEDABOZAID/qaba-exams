@@ -7,7 +7,7 @@
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.body.setAttribute('dir',lang==='ar'?'rtl':'ltr');
   var T={
-    ar:{q:'سؤال',of:'من',next:'التالي',prev:'السابق',submit:'تسليم',flag:'علّم للمراجعة',flagged:'معلّم للمراجعة',exit:'خروج',
+    ar:{q:'سؤال',qs:'سؤال',of:'من',next:'التالي',prev:'السابق',submit:'تسليم',flag:'علّم للمراجعة',flagged:'معلّم للمراجعة',exit:'خروج',
       answered:'تمت الإجابة',empty:'دون إجابة',review:'مراجعة',saved:'تُحفظ إجاباتك تلقائيًا في متصفحك.',
       confirmSubmit:'هناك {n} سؤالًا دون إجابة. هل تريد التسليم على أي حال؟',timeUp:'انتهى الوقت، وتم التسليم تلقائيًا.',
       pass:'ناجح',fail:'يحتاج إلى إعادة',passLine:'تجاوزت نسبة النجاح {p}٪ — وهي نفس نسبة كابا.',failLine:'نسبتك أقل من {p}٪. هذه أقرب المجالات إليك، فابدأ بمراجعتها.',
@@ -17,7 +17,7 @@
       allGood:'أداؤك فوق نسبة النجاح في كل المجالات. تابع النموذج التالي لتثبيت ما تعلمته.',
       yourAnswer:'إجابتك',rightAnswer:'الإجابة الصحيحة',noAnswer:'لا توجد إجابة',why:'التوضيح',
       level:'المستوى',model:'النموذج',notFound:'لم يُعثر على هذا النموذج.'},
-    en:{q:'Question',of:'of',next:'Next',prev:'Back',submit:'Submit',flag:'Flag for review',flagged:'Flagged',exit:'Exit',
+    en:{q:'Question',qs:'Questions',of:'of',next:'Next',prev:'Back',submit:'Submit',flag:'Flag for review',flagged:'Flagged',exit:'Exit',
       answered:'Answered',empty:'Empty',review:'Review',saved:'Your answers save automatically in this browser.',
       confirmSubmit:'You still have {n} unanswered. Submit anyway?',timeUp:'Time is up. Your exam was submitted.',
       pass:'Pass',fail:'Needs work',passLine:'You are above the {p}% cut score, same as QABA.',failLine:'Below {p}%. These are your weakest domains, start there.',
@@ -51,7 +51,7 @@
     state.left=d.minutes*60;
     document.title=(lang==='ar'?'نموذج امتحان ':'Mock exam ')+d.code+' — '+(lang==='ar'?'النموذج ':'Model ')+form;
     document.getElementById('bar-title').childNodes[0].nodeValue=d.code+' · '+(lang==='ar'?'النموذج ':'Model ')+form;
-    document.getElementById('bar-sub').textContent=(lang==='ar'?d.name.ar:d.name.en)+' · '+state.items.length+' '+T.q;
+    document.getElementById('bar-sub').textContent=(lang==='ar'?d.name.ar:d.name.en)+' · '+state.items.length+' '+T.qs;
     document.getElementById('save-note').textContent=T.saved;
     restore();
     renderPalette(); render();
