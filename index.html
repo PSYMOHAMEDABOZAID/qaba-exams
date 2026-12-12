@@ -49,15 +49,15 @@
 <div class="hero"><div class="wrap">
   <span class="eyebrow" data-en="Free · No sign-up · 3 levels">مجاني · بدون تسجيل · ٣ مستويات</span>
   <h1 data-en-html="Practice exams for <em>QABA</em> credentials — ABAT, QASP-S and QBA">نماذج امتحانات <em>كابا</em> — تدريب على المستويات الثلاثة</h1>
-  <p class="lede" data-en="Fifteen full-length mock exams built on QABA's published blueprints: 125 questions and the real exam duration, in Arabic and English, with instant scoring and a study plan for the domains you missed.">خمسة عشر نموذجًا كاملًا على البلوبرنت الرسمي المنشور لامتحانات كابا: ١٢٥ سؤال لكل نموذج وبنفس مدة الامتحان الحقيقي، بالعربي والإنجليزي، بنتيجة فورية وخطة مذاكرة للمجالات اللي محتاجة تقوية.</p>
+  <p class="lede" data-en="Full-length mock exams built on QABA's published blueprints: 125 questions and the real exam duration, in Arabic and English, with instant scoring and a study plan. Models are added in batches; the ready count shows on each level.">نماذج امتحانات كاملة على البلوبرنت الرسمي المنشور لامتحانات كابا: ١٢٥ سؤال لكل نموذج وبنفس مدة الامتحان الحقيقي، بالعربي والإنجليزي، بنتيجة فورية وخطة مذاكرة للمجالات اللي محتاجة تقوية. النماذج بتتضاف على دفعات، والعدد الجاهز ظاهر في كل مستوى.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="abat.html" data-en="Start with ABAT">ابدأ بمستوى ABAT</a>
     <a class="btn btn-ghost" href="#levels" data-en="See all levels">شوف كل المستويات</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>١٥</b><span data-en="mock exams">نموذج امتحان</span></div>
-    <div class="stat"><b>٣٠</b><span data-en="Arabic + English versions">نسخة عربي وإنجليزي</span></div>
-    <div class="stat"><b>١٨٧٥</b><span data-en="original questions">سؤال أصلي</span></div>
+    <div class="stat"><b id="stat-models">—</b><span data-en="mock exams ready">نموذج امتحان جاهز</span></div>
+    <div class="stat"><b id="stat-versions">—</b><span data-en="Arabic + English versions">نسخة عربي وإنجليزي</span></div>
+    <div class="stat"><b id="stat-questions">—</b><span data-en="scored questions">سؤال محسوب</span></div>
     <div class="stat"><b>٧٢٪</b><span data-en="QABA pass score">نسبة النجاح في كابا</span></div>
   </div>
 </div></div>
@@ -127,4 +127,7 @@
 </div></footer>
 <script src="i18n.js"></script>
 <script src="levels.js"></script>
+<script>
+(function(){function upd(){var L=window.LEVELS||[];var f=0,q=0;L.forEach(function(v){f+=v.forms||0;q+=(v.forms||0)*(v.items||0);});var m=document.getElementById("stat-models");if(m){m.textContent=f;document.getElementById("stat-versions").textContent=f*2;document.getElementById("stat-questions").textContent=q;}}document.addEventListener("DOMContentLoaded",upd);})();
+</script>
 </body></html>
