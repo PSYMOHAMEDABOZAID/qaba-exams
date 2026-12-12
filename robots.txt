@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psymohamedabozaid.github.io/qaba-exams/sitemap.xml
