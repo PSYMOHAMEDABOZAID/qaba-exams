@@ -36,7 +36,7 @@
   var BEST='qaba_best_'+level+'_'+form+'_'+lang;
 
   var s=document.createElement('script');
-  s.src=level+'.js';
+  s.src=level+'.js?v=20261212b';
   s.onload=function(){
     state.data=window.QABA_DATA;
     if(!state.data||!state.data.forms){document.getElementById('bar-title').textContent=T.notFound;return;}
