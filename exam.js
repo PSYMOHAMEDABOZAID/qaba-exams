@@ -61,6 +61,7 @@
     document.getElementById('flag').onclick=function(){state.flags[state.i]=!state.flags[state.i];render();renderPalette();save();};
     document.getElementById('submit').onclick=function(){trySubmit();};
     document.getElementById('exit-btn').onclick=function(){location.href=level+'.html?lang='+lang;};
+    var pb=document.getElementById('palette-btn'); if(pb) pb.onclick=function(){document.body.classList.toggle('palette-open');};
     document.addEventListener('keydown',function(e){
       if(e.target.tagName==='INPUT')return;
       if(e.key==='ArrowRight'&&lang==='ar')go(state.i-1);
@@ -123,7 +124,7 @@
       var b=document.createElement('button'); b.type='button'; b.textContent=(i+1);
       var cls=state.flags[i]?'flag':(state.ans[i]!==undefined?'done':'');
       if(cls)b.className=cls; if(i===state.i)b.className=(b.className+' cur').trim();
-      b.onclick=function(){go(i);};
+      b.onclick=function(){go(i);document.body.classList.remove('palette-open');};
       host.appendChild(b);
     });
   }
